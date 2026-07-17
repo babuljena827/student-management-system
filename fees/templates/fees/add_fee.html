@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Add Fee Record{% endblock %}
+
+{% block content %}
+<div class="form-hero">
+    <div class="badge-icon green">💰</div>
+    <div>
+        <h3>Add Fee Record</h3>
+        <p class="subtext">Set a student's fee amount and status.</p>
+    </div>
+</div>
+
+<div class="playful-card">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn-playful">Add Fee Record</button>
+            <a href="/admin/" class="btn-ghost">Back to Admin</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

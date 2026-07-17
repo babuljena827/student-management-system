@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Mark Attendance{% endblock %}
+
+{% block content %}
+<div class="form-hero">
+    <div class="badge-icon blue">📋</div>
+    <div>
+        <h3>Mark Attendance</h3>
+        <p class="subtext">Record today's attendance for your students.</p>
+    </div>
+</div>
+
+<div class="playful-card">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn-playful">Mark Attendance</button>
+            <a href="{% url 'teacher_dashboard' %}" class="btn-ghost">Back</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

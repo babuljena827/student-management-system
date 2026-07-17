@@ -1,0 +1,21 @@
+{
+    "name": "Student Management System",
+    "short_name": "SMS Portal",
+    "description": "Manage attendance, grades, and fees.",
+    "start_url": "/accounts/login/",
+    "display": "standalone",
+    "background_color": "#F7F5F0",
+    "theme_color": "#16223D",
+    "icons": [
+        {
+            "src": "/static/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/static/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

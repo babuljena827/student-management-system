@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h2>Welcome, {{ user.get_full_name|default:user.username }} 👋</h2>
+    <p class="subtext">Manage attendance and grades for your students.</p>
+</div>
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+     <div class="card shadow-sm card-module card-attendance"></div>   
+            <div class="card-body">
+                <h5 class="card-title">📋 Attendance</h5>
+                <p class="card-text">Mark attendance for your students.</p>
+                <a href="{% url 'mark_attendance' %}" class="btn btn-primary btn-sm">Mark Attendance</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm card-module card-grades"></div>
+            <div class="card-body">
+                <h5 class="card-title">📝 Grades</h5>
+                <p class="card-text">Add exam grades for your students.</p>
+                <a href="{% url 'add_grade' %}" class="btn btn-primary btn-sm">Add Grade</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

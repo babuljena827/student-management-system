@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h2>Welcome, {{ user.get_full_name|default:user.username }} 👋</h2>
+    <p class="subtext">Here's a snapshot of your academic record.</p>
+</div>
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">📋 Attendance</h5>
+                <canvas id="attendanceChart" style="max-height: 220px;"></canvas>
+                <p class="mt-2 mb-0"><strong>{{ attendance_percentage }}%</strong> attendance</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">📝 Grade Trend</h5>
+                <canvas id="gradeChart" style="max-height: 220px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">📋 Attendance</h5>
+                <p class="card-text">View full attendance records.</p>
+                <a href="{% url 'view_attendance' %}" class="btn btn-primary btn-sm">View Attendance</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">📝 Grades</h5>
+                <p class="card-text">View all exam results.</p>
+                <a href="{% url 'view_grades' %}" class="btn btn-primary btn-sm">View Grades</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">💰 Fees</h5>
+                <p class="card-text">Check your fee status and balance.</p>
+                <a href="{% url 'view_fees' %}" class="btn btn-primary btn-sm">View Fees</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+    // Attendance donut chart
+    const attendancePercentage = {{ attendance_percentage|default:0 }};
+    new Chart(document.getElementById('attendanceChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Present %', 'Absent %'],
+            datasets: [{
+                data: [attendancePercentage, 100 - attendancePercentage],
+                backgroundColor: ['#198754', '#e9ecef'],
+            }]
+        },
+        options: {
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+
+    // Grade trend line chart
+    const gradeLabels = {{ grade_labels|safe }};
+    const gradeValues = {{ grade_values|safe }};
+    new Chart(document.getElementById('gradeChart'), {
+        type: 'line',
+        data: {
+            labels: gradeLabels,
+            datasets: [{
+                label: 'Percentage',
+                data: gradeValues,
+                borderColor: '#0d6efd',
+                backgroundColor: 'rgba(13,110,253,0.1)',
+                tension: 0.3,
+                fill: true,
+            }]
+        },
+        options: {
+            scales: { y: { beginAtZero: true, max: 100 } }
+        }
+    });
+</script>
+{% endblock %}

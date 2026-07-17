@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}My Grades{% endblock %}
+
+
+{% block content %}
+<div class="form-hero">
+    <div class="badge-icon gold">📝</div>
+    <div>
+        <h3>My Grades</h3>
+        <p class="subtext">Your exam results across all subjects.</p>
+    </div>
+</div>
+
+<table class="table table-playful bg-white">
+    <thead>
+        <tr>
+            <th>Subject</th>
+            <th>Exam Type</th>
+            <th>Marks Obtained</th>
+            <th>Max Marks</th>
+            <th>Percentage</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for grade in grades %}
+        <tr>
+            <td>{{ grade.subject }}</td>
+            <td>{{ grade.exam_type }}</td>
+            <td>{{ grade.marks_obtained }}</td>
+            <td>{{ grade.max_marks }}</td>
+            <td>{{ grade.percentage }}%</td>
+            <td>{{ grade.date }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center">No grades recorded yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'download_report_card' %}" class="btn-playful d-inline-block mt-2">📄 Download Report Card (PDF)</a>
+<a href="{% url 'student_dashboard' %}" class="btn-ghost d-inline-block mt-2">Back</a>
+{% endblock %}

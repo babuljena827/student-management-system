@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Search Teachers{% endblock %}
+
+{% block content %}
+<div class="form-hero">
+    <div class="badge-icon blue">🔍</div>
+    <div>
+        <h3>Search Teachers</h3>
+        <p class="subtext">Find a teacher by name or employee ID.</p>
+    </div>
+</div>
+
+<form method="GET" class="mb-4" style="max-width: 500px;">
+    <div class="d-flex gap-2">
+        <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search by name or employee ID...">
+        <button type="submit" class="btn-playful">Search</button>
+    </div>
+</form>
+
+<table class="table table-playful bg-white">
+    <thead>
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Subjects</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for teacher in teachers %}
+        <tr>
+            <td>{{ teacher.employee_id }}</td>
+            <td>{{ teacher.user.get_full_name }}</td>
+            <td>{{ teacher.department }}</td>
+            <td>
+                {% for subject in teacher.subjects.all %}
+                    <span class="badge bg-secondary">{{ subject.code }}</span>
+                {% empty %}
+                    —
+                {% endfor %}
+            </td>
+            <td>{{ teacher.user.email|default:"—" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-center">No teachers found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/admin/" class="btn-ghost d-inline-block mt-2">Back to Admin</a>
+{% endblock %}

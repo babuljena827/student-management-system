@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}My Attendance{% endblock %}
+
+{% block content %}
+<div class="form-hero">
+    <div class="badge-icon blue">📋</div>
+    <div>
+        <h3>My Attendance</h3>
+        <p class="subtext">Total classes: {{ total }} · Present: {{ present }} · <strong>{{ percentage }}%</strong> attendance</p>
+    </div>
+</div>
+
+<table class="table table-playful bg-white">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Subject</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in records %}
+        <tr>
+            <td>{{ record.date }}</td>
+            <td>{{ record.subject }}</td>
+            <td>
+                {% if record.status == 'present' %}
+                    <span class="badge bg-success">Present</span>
+                {% else %}
+                    <span class="badge bg-danger">Absent</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3" class="text-center">No attendance records yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'student_dashboard' %}" class="btn-ghost mt-3 d-inline-block">Back</a>
+{% endblock %}

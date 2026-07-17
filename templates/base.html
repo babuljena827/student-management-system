@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#16223D">
+    <title>{% block title %}Student Management System{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #16223D;
+            --navy-light: #24365C;
+            --gold: #C9962C;
+            --gold-light: #E4B658;
+            --parchment: #F7F5F0;
+            --slate: #2E3440;
+            --success: #2E7D32;
+            --danger: #B5495B;
+            --card-border: #E4E0D6;
+        }
+
+        body {
+            background: var(--parchment);
+            color: var(--slate);
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, .brand-font {
+            font-family: 'Fraunces', serif;
+            color: var(--navy);
+        }
+
+        /* Navbar */
+        .navbar-sms {
+            background: var(--navy);
+            border-bottom: 3px solid var(--gold);
+            padding: 0.9rem 1.5rem;
+        }
+        .navbar-sms .brand {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 1.35rem;
+            color: #fff;
+            letter-spacing: 0.02em;
+        }
+        .navbar-sms .brand span {
+            color: var(--gold-light);
+        }
+        .navbar-sms .user-chip {
+            color: #D7DCE8;
+            font-size: 0.9rem;
+            margin-right: 1rem;
+        }
+        .navbar-sms .user-chip strong {
+            color: #fff;
+        }
+        .navbar-sms .btn-logout {
+            background: transparent;
+            border: 1px solid #4A5A80;
+            color: #D7DCE8;
+            font-size: 0.85rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 6px;
+            transition: all 0.15s ease;
+        }
+        .navbar-sms .btn-logout:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--navy);
+        }
+
+        /* Page heading with signature underline */
+        .page-heading {
+            margin-bottom: 1.75rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 2px solid var(--card-border);
+            position: relative;
+        }
+        .page-heading::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+        }
+        .page-heading h2, .page-heading h3 {
+            margin-bottom: 0.2rem;
+        }
+        .page-heading .subtext {
+            color: #6B7280;
+            font-size: 0.95rem;
+        }
+
+        /* Cards */
+        .card {
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(22,34,61,0.06);
+        }
+        .card-module {
+            border-top: 3px solid var(--gold);
+        }
+        .card-module.card-attendance { border-top-color: #4A6FA5; }
+        .card-module.card-grades { border-top-color: var(--gold); }
+        .card-module.card-fees { border-top-color: var(--success); }
+
+        .card-title {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--navy);
+            border-color: var(--navy);
+            font-weight: 500;
+        }
+        .btn-primary:hover {
+            background: var(--navy-light);
+            border-color: var(--navy-light);
+        }
+        .btn-secondary {
+            background: transparent;
+            border-color: #C2C7D0;
+            color: var(--slate);
+        }
+        .btn-secondary:hover {
+            background: #EDEBE4;
+            color: var(--slate);
+            border-color: #C2C7D0;
+        }
+
+        /* Tables */
+        .table {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .table thead th {
+            background: var(--navy);
+            color: #fff;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            border: none;
+        }
+
+        /* Badges */
+        .badge.bg-success { background-color: var(--success) !important; }
+        .badge.bg-danger { background-color: var(--danger) !important; }
+        .badge.bg-warning { background-color: var(--gold) !important; color: var(--navy) !important; }
+
+        /* Forms */
+        .form-control:focus, .form-select:focus {
+            border-color: var(--navy-light);
+            box-shadow: 0 0 0 0.2rem rgba(22,34,61,0.1);
+        }
+
+
+/* Playful form pages */
+        .form-hero {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .form-hero .badge-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(22,34,61,0.12);
+        }
+        .form-hero .badge-icon.blue { background: #E8F0FB; }
+        .form-hero .badge-icon.gold { background: #FBF1DD; }
+        .form-hero .badge-icon.green { background: #E7F4E8; }
+        .form-hero .badge-icon.purple { background: #F0E9F7; }
+
+        .form-hero h3 {
+            margin-bottom: 0.15rem;
+        }
+        .form-hero .subtext {
+            color: #6B7280;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .playful-card {
+            background: #fff;
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 2rem;
+            max-width: 560px;
+            box-shadow: 0 4px 16px rgba(22,34,61,0.06);
+        }
+
+        .playful-card .form-control, .playful-card .form-select {
+            border-radius: 10px;
+            padding: 0.6rem 0.9rem;
+            border: 1.5px solid #E4E0D6;
+        }
+        .playful-card .form-control:focus, .playful-card .form-select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 0.18rem rgba(201,150,44,0.15);
+        }
+        .playful-card label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--navy);
+        }
+
+        .btn-playful {
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            padding: 0.65rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-playful:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 14px rgba(201,150,44,0.35);
+            color: var(--navy);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1.5px solid #E4E0D6;
+            color: var(--slate);
+            padding: 0.65rem 1.2rem;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: background 0.15s ease;
+        }
+        .btn-ghost:hover {
+            background: #F7F5F0;
+            color: var(--slate);
+        }
+
+        /* Playful table pages */
+        .table-playful {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(22,34,61,0.06);
+    border: 1px solid #E4E0D6 !important;
+}
+.table-playful thead th {
+    background: var(--navy) !important;
+    color: #fff !important;
+    padding: 0.75rem 1rem !important;
+    border: none !important;
+}
+.table-playful tbody td {
+    padding: 0.7rem 1rem !important;
+    border-bottom: 1px solid #F0EDE3 !important;
+    border-right: none !important;
+    border-left: none !important;
+    border-top: none !important;
+}
+.table-playful tbody tr:nth-child(even) {
+    background: #FAF8F3 !important;
+}
+.table-playful tbody tr:hover {
+    background: #FBF1DD !important;
+}
+        
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar-sms d-flex justify-content-between align-items-center">
+        <span class="brand">🎓 <span>{{ college_name }}</span></span>
+        {% if user.is_authenticated %}
+        <div class="d-flex align-items-center">
+            <span class="user-chip"><strong>{{ user.get_full_name|default:user.username }}</strong> · {{ user.role|title }}</span>
+            <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-logout">Logout</button>
+            </form>
+        </div>
+        {% endif %}
+    </nav>
+
+    <div class="container py-4">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </div>
+    <script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/static/sw.js')
+            .then(() => console.log('Service Worker registered'))
+            .catch((err) => console.log('Service Worker registration failed:', err));
+    }
+</script>
+
+</body>
+</html>

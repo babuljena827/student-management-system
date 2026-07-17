@@ -1,0 +1,69 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    :root {
+        --primary: #16223D;
+        --secondary: #6B7280;
+        --accent: #C9962C;
+        --primary-fg: #16223D;
+
+        --header-color: #16223D;
+        --header-branding-color: #16223D;
+        --header-bg: #F7F5F0;
+        --header-link-color: #16223D;
+
+        --breadcrumbs-fg: #6B7280;
+        --breadcrumbs-link-fg: #16223D;
+        --breadcrumbs-bg: #EFEBE0;
+
+        --link-fg: #16223D;
+        --link-hover-color: #C9962C;
+        --link-selected-fg: #C9962C;
+
+        --button-bg: #16223D;
+        --button-hover-bg: #24365C;
+        --default-button-bg: #16223D;
+        --default-button-hover-bg: #24365C;
+
+        --object-tools-bg: #C9962C;
+        --object-tools-hover-bg: #E4B658;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, sans-serif;
+    }
+
+    #header {
+        border-bottom: 3px solid var(--accent);
+    }
+
+    #branding h1, #branding h1 a:link, #branding h1 a:visited {
+        color: var(--primary) !important;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+    }
+
+    div.breadcrumbs {
+        border-bottom: 1px solid #E4E0D6;
+    }
+
+    .module h2, .module caption, .inline-group h2 {
+        background: var(--primary);
+        font-weight: 500;
+    }
+
+    a:link, a:visited {
+        color: var(--primary);
+    }
+
+    .selector-chosen h2 {
+        background: var(--primary) !important;
+    }
+
+    .button, input[type=submit], input[type=button], .submit-row input, a.button {
+        border-radius: 6px;
+    }
+</style>
+{% endblock %}

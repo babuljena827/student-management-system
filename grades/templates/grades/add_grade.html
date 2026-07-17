@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Add Grade{% endblock %}
+
+{% block content %}
+<div class="form-hero">
+    <div class="badge-icon gold">📝</div>
+    <div>
+        <h3>Add Grade</h3>
+        <p class="subtext">Enter exam marks for a student.</p>
+    </div>
+</div>
+
+<div class="playful-card">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn-playful">Add Grade</button>
+            <a href="{% url 'teacher_dashboard' %}" class="btn-ghost">Back</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

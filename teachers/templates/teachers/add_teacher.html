@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Add Teacher{% endblock %}
+
+{% block content %}
+<div class="form-hero">
+    <div class="badge-icon blue">🧑‍🏫</div>
+    <div>
+        <h3>Add New Teacher</h3>
+        <p class="subtext">Create a login and profile for a new teacher.</p>
+    </div>
+</div>
+
+<div class="playful-card">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn-playful">Add Teacher</button>
+            <a href="/admin/" class="btn-ghost">Back to Admin</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
